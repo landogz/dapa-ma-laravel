@@ -27,3 +27,7 @@ See `deploy/` and `SERVER_REQUIREMENTS.md`. Production pull:
 ```bash
 sudo bash /var/www/dape-ma-laravel/deploy/update.sh
 ```
+
+- **SSH setup (keys, deploy key, harden, GitHub fallback):** [`docs/ssh-setup/README.md`](docs/ssh-setup/README.md)
+- **System Administrator UAT (Excel):** [`docs/uat-sysadmin-test-scripts/`](docs/uat-sysadmin-test-scripts/)
+- Content Admin UAT: [`docs/uat-admin-test-scripts/`](docs/uat-admin-test-scripts/)

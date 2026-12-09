@@ -116,6 +116,9 @@ git checkout main
 
 Generate a deploy key on the server, add the public key to GitHub → **Settings → Deploy keys** (read-only is enough for pull deploys).
 
+**Step-by-step SSH implementation** (Mac keys, harden password auth, deploy key, SCP, GitHub DNS fallback): [docs/ssh-setup/README.md](docs/ssh-setup/README.md).  
+**System Administrator UAT Excel:** [docs/uat-sysadmin-test-scripts/](docs/uat-sysadmin-test-scripts/).
+
 ### Update an existing deployment
 
 ```bash

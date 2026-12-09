@@ -50,6 +50,9 @@ ssh YOUR_USER@203.0.113.10
 
 Use a user that can run `sudo`.
 
+**Full SSH implementation (keys, deploy key, harden password auth, GitHub DNS fallback):** see [docs/ssh-setup/README.md](../docs/ssh-setup/README.md).  
+**System Admin UAT checklist (Excel):** [docs/uat-sysadmin-test-scripts/](../docs/uat-sysadmin-test-scripts/).
+
 ### Step 2 — Install Git and clone the repo
 
 ```bash

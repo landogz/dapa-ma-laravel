@@ -24,6 +24,8 @@ This is **not** the click-through staff guide. Content editors should use the [A
 | Chapter source | [`chapters/`](chapters/) |
 | Word builder | [`build_docx.py`](build_docx.py) |
 | Screenshots (shared) | [`../administrator-manual/figures/`](../administrator-manual/figures/) |
+| **SSH implementation guide** | [`../ssh-setup/README.md`](../ssh-setup/README.md) |
+| **System Admin UAT (Excel)** | [`../uat-sysadmin-test-scripts/`](../uat-sysadmin-test-scripts/) |
 
 ---
 
