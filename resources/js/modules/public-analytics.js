@@ -60,7 +60,13 @@ export function initPublicAnalytics() {
         return;
     }
 
-    if (document.body?.dataset?.page === 'install-guide' || /install-guide/i.test(window.location.pathname)) {
-        trackPublicPageView({ screenName: 'InstallGuide' });
+    if (
+        document.body?.dataset?.page === 'install-guide'
+        || document.body?.dataset?.page === 'install-paas-guide'
+        || /install-(paas-)?guide/i.test(window.location.pathname)
+    ) {
+        const paas = /install-paas-guide/i.test(window.location.pathname)
+            || document.body?.dataset?.page === 'install-paas-guide';
+        trackPublicPageView({ screenName: paas ? 'InstallPaasGuide' : 'InstallGuide' });
     }
 }

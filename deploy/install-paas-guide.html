@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAPE-MA Laravel — AlwaysData / PaaS Install (no sudo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #055498;
+      --nile: #123a60;
+      --red: #CE2028;
+      --gold: #FBD116;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --code-bg: #0b1726;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Montserrat, system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    .hero {
+      background: linear-gradient(135deg, #055498 0%, #123a60 100%);
+      color: #fff;
+      padding: 40px 20px 48px;
+    }
+    .hero-inner, .wrap {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      background: rgba(251, 209, 22, .95);
+      color: var(--nile);
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0;
+      opacity: .92;
+      max-width: 62ch;
+      font-size: .98rem;
+    }
+    .hero a { color: #FBD116; font-weight: 600; }
+    .toc {
+      display: grid;
+      gap: 8px;
+      margin: -28px auto 28px;
+      max-width: 880px;
+      width: 100%;
+      padding: 0 20px;
+      position: relative;
+    }
+    .toc-card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(18, 58, 96, .12);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px 16px;
+    }
+    .toc a {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .toc a:hover { text-decoration: underline; }
+    .wrap { padding: 8px 20px 56px; overflow-x: clip; }
+    section {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      padding: 22px 22px 18px;
+      margin-bottom: 16px;
+      max-width: 100%;
+      overflow-x: clip;
+      min-width: 0;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--nile);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: .98rem;
+      color: var(--blue);
+    }
+    p, li {
+      font-size: .92rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .lead { color: var(--muted); margin: 0 0 14px; }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 4px;
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      min-width: 280px;
+      border-collapse: collapse;
+      font-size: .88rem;
+      margin: 0;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    th { background: #f8fafc; color: var(--nile); }
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .84em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    pre {
+      position: relative;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      padding-right: 72px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: .82rem;
+      line-height: 1.5;
+      margin: 10px 0 6px;
+      max-width: 100%;
+      width: 100%;
+      min-width: 0;
+    }
+    pre code {
+      color: inherit;
+      font-size: inherit;
+      white-space: pre;
+      overflow-wrap: normal;
+      word-break: normal;
+      display: block;
+      max-width: 100%;
+    }
+    .copy {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: .72rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .copy:hover { background: rgba(255,255,255,.2); }
+    .note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .88rem;
+      margin: 12px 0;
+    }
+    .warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .88rem;
+      margin: 12px 0;
+    }
+    .ok {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .88rem;
+      margin: 12px 0;
+    }
+    ul { padding-left: 1.2rem; }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+      padding: 8px 20px 40px;
+    }
+    .footer a { color: var(--blue); }
+    @media (max-width: 767px) {
+      .hero { padding: 28px 16px 40px; }
+      .toc { padding: 0 16px; }
+      .wrap { padding: 8px 16px 48px; }
+      .toc-card {
+        grid-template-columns: 1fr;
+        padding: 14px 16px;
+        gap: 2px;
+      }
+      section { padding: 16px; }
+      th, td { padding: 8px 10px; font-size: .84rem; }
+      pre { font-size: .78rem; padding: 12px 14px; padding-right: 68px; }
+      .copy { top: 6px; right: 6px; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .toc-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      section { padding: 20px; }
+    }
+    @media (min-width: 1024px) {
+      .toc-card {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+    }
+    @media print {
+      .hero { background: #123a60 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .copy { display: none; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-page="install-paas-guide">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">PaaS / shared hosting</div>
+      <h1>DAPE-MA Laravel — AlwaysData Install (no sudo)</h1>
+      <p>
+        Fresh install on AlwaysData-style hosting where <code style="color:#FBD116">sudo</code> is blocked.
+        Clone into <code style="color:#FBD116">~/www</code>, point the site at <code style="color:#FBD116">public/</code>,
+        wire remote MySQL, migrate, and seed. Not for Ubuntu VPS — use
+        <a href="/install-guide.html">install-guide.html</a> there.
+      </p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <div class="toc-card">
+      <a href="#overview">Overview</a>
+      <a href="#do-not">Do not use</a>
+      <a href="#step1">1. SSH</a>
+      <a href="#step2">2. Wipe (optional)</a>
+      <a href="#step3">3. Clone</a>
+      <a href="#step4">4. .env + MySQL</a>
+      <a href="#step5">5. Composer</a>
+      <a href="#step6">6. Migrate + seed</a>
+      <a href="#step7">7. Site root</a>
+      <a href="#step8">8. Verify</a>
+      <a href="#step9">9. Updates</a>
+      <a href="#example">Example (AlwaysData)</a>
+      <a href="#troubleshoot">Troubleshooting</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="overview">
+      <h2>Overview — what you get</h2>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>Item</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Host type</td><td>AlwaysData / Plesk / cPanel / shared PHP (no root)</td></tr>
+          <tr><td>App path</td><td><code>~/www/dapa-ma-laravel</code></td></tr>
+          <tr><td>Web root</td><td><code>~/www/dapa-ma-laravel/public</code> (set in host panel)</td></tr>
+          <tr><td>MySQL</td><td>Host-provided remote DB (not <code>127.0.0.1</code>)</td></tr>
+          <tr><td>Admin</td><td><code>https://YOUR_DOMAIN/admin/login</code></td></tr>
+          <tr><td>API</td><td><code>https://YOUR_DOMAIN/api/v1</code></td></tr>
+        </tbody>
+      </table></div>
+      <p class="lead" style="margin-top:12px">
+        Replace placeholders: <code>YOUR_SSH_USER</code>, <code>SSH_HOST</code>, <code>YOUR_DOMAIN</code>,
+        <code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASS</code>.
+      </p>
+      <div class="ok">
+        Pre-built front-end assets ship in <code>public/build/</code>. Skip <code>npm</code> on the server.
+      </div>
+    </section>
+
+    <section id="do-not">
+      <h2>Do not use the Ubuntu installer here</h2>
+      <div class="warn">
+        <strong>Do not run</strong> <code>sudo bash …/deploy/install-ubuntu.sh</code> on AlwaysData.
+        That script installs Nginx, local MySQL, Supervisor, and firewall — all need root.
+        AlwaysData replies: <em>You are on a PaaS environment, you cannot have root permissions.</em>
+      </div>
+      <ul>
+        <li>No <code>sudo</code></li>
+        <li>No <code>/tmp/…/install-ubuntu.sh</code> stack install</li>
+        <li>No local <code>127.0.0.1</code> MySQL unless the host documents it</li>
+      </ul>
+      <p>Need a blank Ubuntu VPS instead? Open <a href="/install-guide.html">/install-guide.html</a>.</p>
+    </section>
+
+    <section id="step1">
+      <h2>Step 1 — SSH into the account</h2>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>ssh YOUR_SSH_USER@SSH_HOST</code></pre>
+      <p>AlwaysData example: <code>ssh dape-ma@ssh-dape-ma.alwaysdata.net</code></p>
+      <div class="note">Prefer an SSH key in the AlwaysData panel. Password login works but is weaker.</div>
+    </section>
+
+    <section id="step2">
+      <h2>Step 2 — Wipe previous app + tables (optional)</h2>
+      <p class="lead">Only if you want a true fresh install. This deletes code and empties the database.</p>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code># Drop all tables in DB_NAME (remote AlwaysData MySQL)
+mysql -h DB_HOST -u DB_USER -p'DB_PASS' DB_NAME -N -e \
+  "SELECT table_name FROM information_schema.tables WHERE table_schema='DB_NAME';" \
+| while read -r t; do
+    [ -z "$t" ] && continue
+    mysql -h DB_HOST -u DB_USER -p'DB_PASS' DB_NAME -e "SET FOREIGN_KEY_CHECKS=0; DROP TABLE IF EXISTS \`$t\`; SET FOREIGN_KEY_CHECKS=1;"
+  done
+
+# Remove previous app
+rm -rf ~/www/dapa-ma-laravel</code></pre>
+      <div class="warn">Irreversible. Confirm <code>DB_NAME</code> before dropping tables.</div>
+    </section>
+
+    <section id="step3">
+      <h2>Step 3 — Clone the repo into <code>~/www</code></h2>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www
+git clone --branch main --depth 1 https://github.com/landogz/dapa-ma-laravel.git dapa-ma-laravel
+cd dapa-ma-laravel</code></pre>
+      <div class="note">
+        Folder name on AlwaysData is often <code>dapa-ma-laravel</code> (repo spelling). Keep it consistent with your site root setting.
+      </div>
+    </section>
+
+    <section id="step4">
+      <h2>Step 4 — Create <code>.env</code> with remote MySQL</h2>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel
+cp .env.example .env</code></pre>
+
+      <p class="lead">
+        Current <code>.env.example</code> defaults to SQLite. Replace / add a full MySQL block — do not leave
+        <code>DB_CONNECTION=sqlite</code> or an empty host (Laravel falls back to <code>127.0.0.1</code> / <code>laravel</code>).
+      </p>
+
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>APP_NAME=DAPE-MA
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://YOUR_DOMAIN
+
+DB_CONNECTION=mysql
+DB_HOST=DB_HOST
+DB_PORT=3306
+DB_DATABASE=DB_NAME
+DB_USERNAME=DB_USER
+DB_PASSWORD=DB_PASS
+
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+DAPE_SHOW_DEMO_LOGIN=true</code></pre>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>AlwaysData field</th><th>Typical value</th></tr></thead>
+        <tbody>
+          <tr><td><code>DB_HOST</code></td><td><code>mysql-ACCOUNT.alwaysdata.net</code></td></tr>
+          <tr><td><code>DB_DATABASE</code></td><td>Database created in the AlwaysData panel</td></tr>
+          <tr><td><code>DB_USERNAME</code></td><td>Account DB user (often same as SSH user)</td></tr>
+          <tr><td><code>APP_URL</code></td><td><code>https://ACCOUNT.alwaysdata.net</code> (no trailing slash)</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="warn">
+        Before the first migrate, do <strong>not</strong> run <code>php artisan optimize:clear</code> if
+        <code>CACHE_STORE=database</code> — the <code>cache</code> table does not exist yet. Migrate first, then cache.
+      </div>
+
+      <h3>Test MySQL from SSH</h3>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>mysql -h DB_HOST -u DB_USER -p'DB_PASS' DB_NAME -e "SELECT 1;"</code></pre>
+    </section>
+
+    <section id="step5">
+      <h2>Step 5 — Composer + app key</h2>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel
+composer install --no-dev --optimize-autoloader --no-interaction
+php artisan key:generate --force</code></pre>
+      <p>Skip <code>npm install</code> / <code>npm run build</code> when <code>public/build/manifest.json</code> exists.</p>
+    </section>
+
+    <section id="step6">
+      <h2>Step 6 — Migrate + production seeders</h2>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel
+php artisan migrate --force
+
+php artisan db:seed --class=BlockedWordSeeder --force
+php artisan db:seed --class=AppOptionSeeder --force
+php artisan db:seed --class=AppTranslationSeeder --force
+php artisan db:seed --class=RelaxingMusicTrackSeeder --force
+php artisan db:seed --class=DefaultAccountsSeeder --force
+
+php artisan storage:link || true
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache</code></pre>
+
+      <div class="warn">
+        Do <strong>not</strong> run bare <code>php artisan db:seed</code> on production — full <code>DatabaseSeeder</code> loads demo content.
+      </div>
+
+      <h3>Default accounts (after DefaultAccountsSeeder)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead>
+        <tbody>
+          <tr><td>super_admin</td><td><code>superadmin@yopmail.com</code></td><td><code>password</code></td></tr>
+          <tr><td>editor</td><td><code>editor@yopmail.com</code></td><td><code>password</code></td></tr>
+          <tr><td>publisher</td><td><code>publisher@yopmail.com</code></td><td><code>password</code></td></tr>
+          <tr><td>analytics_viewer</td><td><code>analytics@yopmail.com</code></td><td><code>password</code></td></tr>
+          <tr><td>app_user</td><td><code>appuser@yopmail.com</code></td><td><code>password</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Change passwords after first login. Set <code>DAPE_SHOW_DEMO_LOGIN=false</code> before go-live.</p>
+    </section>
+
+    <section id="step7">
+      <h2>Step 7 — Point the site Document root at <code>public/</code></h2>
+      <p class="lead">In the AlwaysData (or host) control panel, set the website document root to:</p>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>www/dapa-ma-laravel/public</code></pre>
+      <ul>
+        <li>Not <code>www/</code> alone</li>
+        <li>Not <code>www/dapa-ma-laravel/</code> (must include <code>public</code>)</li>
+      </ul>
+      <div class="ok">HTTPS is usually already terminated by AlwaysData — no Certbot / Nginx edits needed.</div>
+    </section>
+
+    <section id="step8">
+      <h2>Step 8 — Verify</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Check</th><th>URL / command</th></tr></thead>
+        <tbody>
+          <tr><td>Admin login</td><td><code>https://YOUR_DOMAIN/admin/login</code></td></tr>
+          <tr><td>API health</td><td><code>https://YOUR_DOMAIN/api/v1/health</code></td></tr>
+          <tr><td>Assets on disk</td><td><code>ls ~/www/dapa-ma-laravel/public/build/manifest.json</code></td></tr>
+          <tr><td>Tables</td><td><code>mysql … -e "SHOW TABLES;"</code> (expect ~50+)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="step9">
+      <h2>Step 9 — Later code updates</h2>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel/deploy
+bash update.sh</code></pre>
+      <p>
+        <code>update.sh</code> auto-detects <code>APP_DIR</code> from the script location, pulls <code>main</code>,
+        runs Composer, migrate, safe seeders, and caches. Skips <code>chown</code> / php-fpm when there is no sudo.
+      </p>
+    </section>
+
+    <section id="example">
+      <h2>Example filled in (AlwaysData)</h2>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>ssh dape-ma@ssh-dape-ma.alwaysdata.net
+
+cd ~/www
+git clone --branch main --depth 1 https://github.com/landogz/dapa-ma-laravel.git dapa-ma-laravel
+cd dapa-ma-laravel
+cp .env.example .env
+# Edit .env:
+#   APP_URL=https://dape-ma.alwaysdata.net
+#   DB_HOST=mysql-dape-ma.alwaysdata.net
+#   DB_DATABASE=dape-ma_systemadmin
+#   DB_USERNAME=dape-ma
+#   DB_PASSWORD='…'
+#   SESSION_DRIVER=database / CACHE_STORE=database / QUEUE_CONNECTION=database
+
+composer install --no-dev --optimize-autoloader --no-interaction
+php artisan key:generate --force
+php artisan migrate --force
+php artisan db:seed --class=BlockedWordSeeder --force
+php artisan db:seed --class=AppOptionSeeder --force
+php artisan db:seed --class=AppTranslationSeeder --force
+php artisan db:seed --class=RelaxingMusicTrackSeeder --force
+php artisan db:seed --class=DefaultAccountsSeeder --force
+php artisan storage:link || true
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+
+# Panel: Document root → www/dapa-ma-laravel/public
+# Browser: https://dape-ma.alwaysdata.net/admin/login</code></pre>
+    </section>
+
+    <section id="troubleshoot">
+      <h2>Troubleshooting</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>You cannot have root permissions</code> / <code>sudo</code> fails</td>
+            <td>Expected on AlwaysData. Use this PaaS guide — never <code>install-ubuntu.sh</code></td>
+          </tr>
+          <tr>
+            <td><code>bash: …/install-ubuntu.sh: No such file</code></td>
+            <td>That path is for VPS clones under <code>/tmp</code>. On PaaS, clone into <code>~/www/dapa-ma-laravel</code> instead</td>
+          </tr>
+          <tr>
+            <td><code>Connection refused</code> to <code>127.0.0.1</code> / DB <code>laravel</code></td>
+            <td><code>.env</code> still has SQLite defaults. Set full MySQL block with AlwaysData <code>DB_HOST</code>, then <code>rm -f bootstrap/cache/config.php</code></td>
+          </tr>
+          <tr>
+            <td><code>Table '…cache' doesn't exist</code> on <code>optimize:clear</code></td>
+            <td>Run <code>php artisan migrate --force</code> first; clear/cache after tables exist</td>
+          </tr>
+          <tr>
+            <td>Duplicate column <code>kid_listo_message</code></td>
+            <td>Pull latest main (idempotent migration) or mark migration ran if columns already exist</td>
+          </tr>
+          <tr>
+            <td>Blank / wrong site after clone</td>
+            <td>Document root must be <code>www/dapa-ma-laravel/public</code></td>
+          </tr>
+          <tr>
+            <td><code>vite: not found</code> / npm errors</td>
+            <td>Skip npm; use committed <code>public/build/</code>. Build on your Mac if assets are missing</td>
+          </tr>
+          <tr>
+            <td>Git pull too large / disk quota</td>
+            <td>Use <code>--depth 1</code> clones; avoid storing huge APK history on the host</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <p class="footer">
+    DAPE-MA PaaS deploy guide ·
+    <a href="/install-paas-guide.html">/install-paas-guide.html</a> ·
+    Ubuntu VPS: <a href="/install-guide.html">/install-guide.html</a>
+  </p>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pre = btn.closest('pre');
+        const code = pre?.querySelector('code')?.innerText ?? '';
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+        } catch (_) {
+          btn.textContent = 'Select & copy';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
