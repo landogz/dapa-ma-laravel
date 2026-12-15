@@ -387,16 +387,21 @@ sudo -u www-data php artisan config:cache
 
 ## Step 9 — Point the mobile app (later)
 
-In Flutter `lib/core/network/endpoints.dart`:
+Live app API today: `https://dapemade.ddb.gov.ph/api/v1` (`lib/core/network/endpoints.dart`).
+
+When this new server should become production, update Flutter then rebuild/export the APK:
 
 ```dart
 static const bool useLocalApi = false;
-static const String _productionBaseUrl = 'https://YOUR_DOMAIN/api/v1';
+
+// Current production:
+static const String _productionBaseUrl = 'https://dapemade.ddb.gov.ph/api/v1';
+
+// After cutover to this host:
+// static const String _productionBaseUrl = 'https://YOUR_DOMAIN/api/v1';
 ```
 
-Rebuild/export the APK.
-
-*(Current production in use may still be AlwaysData until you switch.)*
+Then rebuild / export the APK (version bump + GitHub Release + copy to `public/download/`).
 
 ---
 

@@ -573,10 +573,21 @@ sudo -u www-data php artisan config:cache</code></pre>
 
     <section id="step9">
       <h2>Step 9 — Point the mobile app (later)</h2>
+      <p class="lead">
+        Live app API today:
+        <code>https://dapemade.ddb.gov.ph/api/v1</code>
+        (<code>lib/core/network/endpoints.dart</code>).
+        When this new server should become production, set the same file to your domain, then rebuild / export the APK.
+      </p>
       <pre><button class="copy" type="button" data-copy>Copy</button><code>// lib/core/network/endpoints.dart
 static const bool useLocalApi = false;
-static const String _productionBaseUrl = 'https://YOUR_DOMAIN/api/v1';</code></pre>
-      <p>Rebuild / export the APK. Current live host may still be AlwaysData until you switch.</p>
+
+// Current production:
+static const String _productionBaseUrl = 'https://dapemade.ddb.gov.ph/api/v1';
+
+// After cutover to this host:
+// static const String _productionBaseUrl = 'https://YOUR_DOMAIN/api/v1';</code></pre>
+      <p>Then rebuild / export the APK (version bump + GitHub Release + copy to <code>public/download/</code>).</p>
     </section>
 
     <section id="step10">
