@@ -263,10 +263,11 @@
       <div class="badge">Deploy guide</div>
       <h1>DAPE-MA Laravel — Install from Scratch</h1>
       <p>
-        Step-by-step setup on a blank Ubuntu 24.04 server: Nginx, PHP 8.3, MySQL 8,
-        Composer, then Laravel + browser installer. Includes how to put MySQL into
-        <code style="color:#FBD116">.env</code>.
-        AlwaysData / shared hosting (no sudo)? Use
+        Step-by-step setup on a blank Ubuntu 24.04 <strong>app server</strong>: Nginx/Apache,
+        PHP 8.3, Composer, then Laravel. App lives under
+        <code style="color:#FBD116">/var/www</code> (not <code style="color:#FBD116">~/www</code>).
+        Separate DB server supported via <code style="color:#FBD116">DB_HOST</code>.
+        AlwaysData / shared hosting only? Use
         <a href="/install-paas-guide.html" style="color:#FBD116;font-weight:600">/install-paas-guide.html</a>.
       </p>
     </div>
@@ -275,6 +276,7 @@
   <nav class="toc" aria-label="Contents">
     <div class="toc-card">
       <a href="#overview">Overview</a>
+      <a href="#paths">App vs DB paths</a>
       <a href="#step1">1. DNS</a>
       <a href="#step2">2. SSH</a>
       <a href="#step3">3. Update + Git</a>
@@ -299,14 +301,58 @@
           <tr><th>Item</th><th>Result</th></tr>
         </thead>
         <tbody>
-          <tr><td>Stack</td><td>Nginx, PHP 8.3-FPM, MySQL 8, Composer, Supervisor, UFW</td></tr>
-          <tr><td>App path</td><td><code>/var/www/dape-ma-laravel</code></td></tr>
-          <tr><td>Web root</td><td><code>/var/www/dape-ma-laravel/public</code></td></tr>
+          <tr><td>Stack</td><td>Nginx or Apache, PHP 8.3-FPM, Composer, Supervisor, UFW (MySQL often on a <strong>separate</strong> DB server)</td></tr>
+          <tr><td>App path</td><td><code>/var/www/dape-ma-laravel</code> — required on Ubuntu VPS / DDB</td></tr>
+          <tr><td>Web root</td><td><code>/var/www/dape-ma-laravel/public</code> (Nginx/Apache DocumentRoot)</td></tr>
           <tr><td>Admin</td><td><code>https://YOUR_DOMAIN/admin/login</code></td></tr>
           <tr><td>API</td><td><code>https://YOUR_DOMAIN/api/v1</code></td></tr>
         </tbody>
       </table></div>
-      <p class="lead" style="margin-top:12px">Replace placeholders: <code>YOUR_USER</code>, <code>SERVER_IP</code>, <code>YOUR_DOMAIN</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASS</code>.</p>
+      <p class="lead" style="margin-top:12px">Replace placeholders: <code>YOUR_USER</code>, <code>SERVER_IP</code>, <code>YOUR_DOMAIN</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASS</code>, <code>DB_PRIVATE_IP</code>.</p>
+    </section>
+
+    <section id="paths">
+      <h2>App vs DB paths (storage mounts)</h2>
+      <div class="ok">
+        For DDB / Ubuntu servers with managed mounts: put DAPE-MA under
+        <strong><code>/var/www</code></strong>. Do <strong>not</strong> use <code>~/www</code> —
+        that path is only for AlwaysData / PaaS shared hosting.
+      </div>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr><th>Server role</th><th>Mount / path</th><th>What goes there</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>App server</strong> (Nginx or Apache)</td>
+            <td><code>/var/www</code></td>
+            <td>Laravel app → <code>/var/www/dape-ma-laravel</code><br>DocumentRoot → <code>/var/www/dape-ma-laravel/public</code></td>
+          </tr>
+          <tr>
+            <td><strong>DB server</strong> (MySQL)</td>
+            <td><code>/var/lib/mysql</code></td>
+            <td>MySQL data directory only. No Laravel code here.</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p class="lead">App and DB are separate hosts. On the <strong>app</strong> server <code>.env</code>, point MySQL at the DB private IP:</p>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>DB_CONNECTION=mysql
+DB_HOST=DB_PRIVATE_IP
+DB_PORT=3306
+DB_DATABASE=DB_NAME
+DB_USERNAME=DB_USER
+DB_PASSWORD=DB_PASS</code></pre>
+      <ul>
+        <li>Same host as MySQL (rare on DDB) → <code>DB_HOST=127.0.0.1</code></li>
+        <li>Split app + DB (normal) → <code>DB_HOST=</code> DB server <strong>private IP</strong> (e.g. <code>10.0.0.20</code>)</li>
+        <li>DBA must allow the app host on MySQL port <code>3306</code></li>
+        <li>Apache and Nginx both use the same app tree under <code>/var/www</code></li>
+      </ul>
+      <div class="warn">
+        <code>~/www/…</code> = AlwaysData only → see
+        <a href="/install-paas-guide.html">/install-paas-guide.html</a>.
+        Never clone the production Ubuntu app into a home <code>www</code> folder when storage is mounted at <code>/var/www</code>.
+      </div>
     </section>
 
     <section id="step1">

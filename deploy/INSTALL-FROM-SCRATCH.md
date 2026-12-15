@@ -8,11 +8,22 @@ Use this when the VPS has **nothing installed** yet (fresh Ubuntu **24.04**).
 
 | Item | Result |
 |------|--------|
-| Stack | Nginx, PHP 8.3-FPM, MySQL 8, Composer, Supervisor, UFW |
-| App path | `/var/www/dape-ma-laravel` |
+| Stack | Nginx or Apache, PHP 8.3-FPM, Composer, Supervisor, UFW (MySQL often on a **separate** DB server) |
+| App path | `/var/www/dape-ma-laravel` — **required** on Ubuntu / DDB |
 | Web root | `/var/www/dape-ma-laravel/public` |
 | Admin | `https://YOUR_DOMAIN/admin/login` |
 | API | `https://YOUR_DOMAIN/api/v1` |
+
+### App vs DB paths (storage mounts)
+
+| Server role | Mount / path | What goes there |
+|-------------|--------------|-----------------|
+| **App server** (Nginx or Apache) | `/var/www` | Laravel → `/var/www/dape-ma-laravel` |
+| **DB server** (MySQL) | `/var/lib/mysql` | MySQL data only — no Laravel code |
+
+Do **not** use `~/www` on Ubuntu / DDB. That path is **AlwaysData / PaaS only** → [install-paas-guide.html](install-paas-guide.html).
+
+When app and DB are separate hosts, set `DB_HOST` to the DB **private IP** (not `127.0.0.1`). DBA must allow the app host on port `3306`.
 
 Replace placeholders:
 
@@ -20,6 +31,7 @@ Replace placeholders:
 - `SERVER_IP` — public IP (e.g. `203.0.113.10`)  
 - `YOUR_DOMAIN` — e.g. `your-domain.example`  
 - `DB_NAME` / `DB_USER` / `DB_PASS` — MySQL app credentials  
+- `DB_PRIVATE_IP` — DB server private IP when split from the app host  
 
 ---
 

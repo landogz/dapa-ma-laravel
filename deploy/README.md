@@ -6,11 +6,14 @@ Scripts + browser installer for a **fresh Ubuntu 24.04** VPS (Nginx, PHP 8.3, My
 
 - Markdown: [INSTALL-FROM-SCRATCH.md](INSTALL-FROM-SCRATCH.md)
 - HTML (open in browser): [install-guide.html](install-guide.html) → also served at `/install-guide.html`
+- **App path:** `/var/www/dape-ma-laravel` (Apache or Nginx DocumentRoot → `…/public`)
+- **DB server mount:** `/var/lib/mysql` on the DB host — set `DB_HOST` to the DB private IP when split
+- Do **not** use `~/www` on Ubuntu / DDB mounts
 
 **AlwaysData / PaaS / shared hosting (no sudo):**
 
 - HTML: [install-paas-guide.html](install-paas-guide.html) → also served at `/install-paas-guide.html`
-- Clone into `~/www/dapa-ma-laravel`, remote MySQL in `.env`, `composer` + `migrate` + safe seeders, panel Document root → `public/`
+- Clone into `~/www/dapa-ma-laravel` (**PaaS only**), remote MySQL in `.env`, `composer` + `migrate` + safe seeders, panel Document root → `public/`
 
 **HTTPS-only (port 80 blocked by Network Admin):**
 

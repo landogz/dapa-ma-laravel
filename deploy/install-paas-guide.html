@@ -266,9 +266,9 @@
       <h1>DAPE-MA Laravel — AlwaysData Install (no sudo)</h1>
       <p>
         Fresh install on AlwaysData-style hosting where <code style="color:#FBD116">sudo</code> is blocked.
-        Clone into <code style="color:#FBD116">~/www</code>, point the site at <code style="color:#FBD116">public/</code>,
-        wire remote MySQL, migrate, and seed. Not for Ubuntu VPS — use
-        <a href="/install-guide.html">install-guide.html</a> there.
+        Clone into <code style="color:#FBD116">~/www</code> (PaaS only).
+        Ubuntu / DDB with storage mounts? Use <code style="color:#FBD116">/var/www</code> instead —
+        see <a href="/install-guide.html">install-guide.html</a>.
       </p>
     </div>
   </header>
@@ -314,6 +314,13 @@
       <div class="ok">
         Pre-built front-end assets ship in <code>public/build/</code>. Skip <code>npm</code> on the server.
       </div>
+      <div class="warn">
+        <strong>Path rule:</strong> <code>~/www</code> = AlwaysData / shared hosting only.
+        On Ubuntu app servers (Apache or Nginx) with a managed mount, install under
+        <code>/var/www/dape-ma-laravel</code> — see
+        <a href="/install-guide.html#paths">/install-guide.html § App vs DB paths</a>.
+        DB data stays on the DB host at <code>/var/lib/mysql</code>.
+      </div>
     </section>
 
     <section id="do-not">
@@ -327,8 +334,9 @@
         <li>No <code>sudo</code></li>
         <li>No <code>/tmp/…/install-ubuntu.sh</code> stack install</li>
         <li>No local <code>127.0.0.1</code> MySQL unless the host documents it</li>
+        <li>Do not tell DDB sysadmins to use <code>~/www</code> — their app mount is <code>/var/www</code></li>
       </ul>
-      <p>Need a blank Ubuntu VPS instead? Open <a href="/install-guide.html">/install-guide.html</a>.</p>
+      <p>Need a blank Ubuntu VPS / split app+DB instead? Open <a href="/install-guide.html">/install-guide.html</a>.</p>
     </section>
 
     <section id="step1">
