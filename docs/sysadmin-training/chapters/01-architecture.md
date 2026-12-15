@@ -4,7 +4,7 @@
 
 | Layer | Technology | Repository | What it does |
 |---|---|---|---|
-| API + Admin | Laravel 12, Sanctum, Axios SPA, Tailwind, DataTables | `landogz/dapa-ma-laravel` (spelling on GitHub) | JSON APIs under `/api/v1/`, Admin Control Panel at `/admin` |
+| API + Admin | Laravel 12, Sanctum, Axios SPA, Tailwind, DataTables | `landogz/dape-ma-laravel`  | JSON APIs under `/api/v1/`, Admin Control Panel at `/admin` |
 | Mobile app | Flutter | `landogz/dape-ma-flutter` | Android/iOS client. Talks only to `/api/v1/` with a Bearer token |
 | Public download | File in Laravel `public/download/` | Same Laravel repo | `https://dapemade.ddb.gov.ph/download/dape-ma.apk` |
 

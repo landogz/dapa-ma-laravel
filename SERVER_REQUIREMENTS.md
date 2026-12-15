@@ -85,7 +85,7 @@ LOG_LEVEL=warning
 
 ## 5. GitHub deployment (git clone)
 
-Repository: **https://github.com/landogz/dapa-ma-laravel**
+Repository: **https://github.com/landogz/dape-ma-laravel**
 
 ### First-time deploy on the server
 
@@ -97,7 +97,7 @@ sudo apt update && sudo apt install -y git
 sudo mkdir -p /var/www
 cd /var/www
 
-sudo git clone https://github.com/landogz/dapa-ma-laravel.git dape-ma-laravel
+sudo git clone https://github.com/landogz/dape-ma-laravel.git dape-ma-laravel
 cd dape-ma-laravel
 
 # 3. Use the main branch (or a release tag)
@@ -109,7 +109,7 @@ git pull origin main
 
 ```bash
 cd /var/www
-git clone git@github.com:landogz/dapa-ma-laravel.git dape-ma-laravel
+git clone git@github.com:landogz/dape-ma-laravel.git dape-ma-laravel
 cd dape-ma-laravel
 git checkout main
 ```
@@ -122,7 +122,7 @@ Generate a deploy key on the server, add the public key to GitHub → **Settings
 ### Update an existing deployment
 
 ```bash
-cd ~/www/dapa-ma-laravel   # or /var/www/dape-ma-laravel
+cd ~/www/dape-ma-laravel   # or /var/www/dape-ma-laravel
 
 git fetch origin
 git checkout main
@@ -148,7 +148,7 @@ Many hosts (e.g. **AlwaysData**, **Plesk**, **cPanel**, managed PHP) **do not al
 **Recommended:** Do **not** run `npm` on the server. This repo ships **pre-built** assets in `public/build/` (committed to Git). After `git pull`, verify:
 
 ```bash
-cd ~/www/dapa-ma-laravel
+cd ~/www/dape-ma-laravel
 ls public/build/manifest.json
 ls public/build/assets/
 ```
@@ -158,7 +158,7 @@ If those files exist, **skip `npm install` and `npm run build`** — Laravel wil
 **If you must build on the server** (assets missing or you changed frontend code):
 
 ```bash
-cd ~/www/dapa-ma-laravel
+cd ~/www/dape-ma-laravel
 
 # Never use sudo on PaaS
 npm install --include=dev

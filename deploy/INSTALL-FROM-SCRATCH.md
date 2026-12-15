@@ -74,7 +74,7 @@ sudo apt install -y git
 ## Step 4 — Download the installer (clone the repo)
 
 ```bash
-git clone https://github.com/landogz/dapa-ma-laravel.git /tmp/dape-ma-laravel
+git clone https://github.com/landogz/dape-ma-laravel.git /tmp/dape-ma-laravel
 ```
 
 Always use a **fresh** clone so you get the latest `deploy/install-ubuntu.sh`.

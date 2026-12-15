@@ -13,7 +13,7 @@ Scripts + browser installer for a **fresh Ubuntu 24.04** VPS (Nginx, PHP 8.3, My
 **AlwaysData / PaaS / shared hosting (no sudo):**
 
 - HTML: [install-paas-guide.html](install-paas-guide.html) → also served at `/install-paas-guide.html`
-- Clone into `~/www/dapa-ma-laravel` (**PaaS only**), remote MySQL in `.env`, `composer` + `migrate` + safe seeders, panel Document root → `public/`
+- Clone into `~/www/dape-ma-laravel` (**PaaS only**), remote MySQL in `.env`, `composer` + `migrate` + safe seeders, panel Document root → `public/`
 
 **HTTPS-only (port 80 blocked by Network Admin):**
 
@@ -66,7 +66,7 @@ Use a user that can run `sudo`.
 ```bash
 sudo apt update
 sudo apt install -y git
-git clone https://github.com/landogz/dapa-ma-laravel.git /tmp/dape-ma-laravel
+git clone https://github.com/landogz/dape-ma-laravel.git /tmp/dape-ma-laravel
 ```
 
 **If GitHub does not have the new files yet**, copy from your Mac instead:
@@ -226,7 +226,7 @@ sudo bash /var/www/dape-ma-laravel/deploy/update.sh
 ```bash
 sudo \
   APP_DIR=/var/www/dape-ma-laravel \
-  GIT_REPO=https://github.com/landogz/dapa-ma-laravel.git \
+  GIT_REPO=https://github.com/landogz/dape-ma-laravel.git \
   GIT_BRANCH=main \
   DB_DATABASE=DAPE_MA \
   DB_USERNAME=dape_ma_user \

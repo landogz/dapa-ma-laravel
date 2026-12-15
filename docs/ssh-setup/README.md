@@ -9,7 +9,7 @@ How to implement **SSH access** for DAPE-MA so a System Administrator can deploy
 | Linux user | `dapemade` (must have `sudo`) |
 | App path | `/var/www/dape-ma-laravel` |
 | Update script | `sudo bash /var/www/dape-ma-laravel/deploy/update.sh` |
-| GitHub Laravel | `https://github.com/landogz/dapa-ma-laravel` |
+| GitHub Laravel | `https://github.com/landogz/dape-ma-laravel` |
 | GitHub Flutter | `https://github.com/landogz/dape-ma-flutter` |
 
 Related: [deploy/README.md](../../deploy/README.md), [INSTALL-FROM-SCRATCH.md](../../deploy/INSTALL-FROM-SCRATCH.md), [SERVER_REQUIREMENTS.md](../../SERVER_REQUIREMENTS.md) §5.
@@ -133,7 +133,7 @@ cat ~/.ssh/dape_ma_github_deploy.pub
 
 ### 3.2 Add to GitHub
 
-1. Open https://github.com/landogz/dapa-ma-laravel/settings/keys  
+1. Open https://github.com/landogz/dape-ma-laravel/settings/keys  
 2. **Add deploy key**  
 3. Title: `dape-ma-prod`  
 4. Paste the `.pub` line  
@@ -164,7 +164,7 @@ Expected: “Hi … You’ve successfully authenticated…” (exit may be 1 —
 cd /var/www/dape-ma-laravel
 sudo git remote -v
 # If remote is https://…, switch:
-sudo git remote set-url origin git@github.com:landogz/dapa-ma-laravel.git
+sudo git remote set-url origin git@github.com:landogz/dape-ma-laravel.git
 sudo git fetch origin
 ```
 

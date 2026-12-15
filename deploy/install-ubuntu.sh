@@ -6,14 +6,14 @@
 # Then: clones the app, creates DB/user, .env, migrate, caches, Nginx site
 #
 # Usage (as root or with sudo):
-#   curl -fsSL https://raw.githubusercontent.com/landogz/dapa-ma-laravel/main/deploy/install-ubuntu.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/landogz/dape-ma-laravel/main/deploy/install-ubuntu.sh | sudo bash
 #   # or copy this folder to the server and:
 #   sudo bash deploy/install-ubuntu.sh
 #
 # Optional environment overrides before running:
 #   APP_DOMAIN=dapemade.ddb.gov.ph
 #   APP_URL=https://dapemade.ddb.gov.ph
-#   GIT_REPO=https://github.com/landogz/dapa-ma-laravel.git
+#   GIT_REPO=https://github.com/landogz/dape-ma-laravel.git
 #   APP_DIR=/var/www/dape-ma-laravel
 #   DB_DATABASE=dapemadb
 #   DB_USERNAME=dapemadb
@@ -36,7 +36,7 @@ export DEBIAN_FRONTEND=noninteractive
 
 APP_NAME="${APP_NAME:-DAPE-MA}"
 APP_DIR="${APP_DIR:-/var/www/dape-ma-laravel}"
-GIT_REPO="${GIT_REPO:-https://github.com/landogz/dapa-ma-laravel.git}"
+GIT_REPO="${GIT_REPO:-https://github.com/landogz/dape-ma-laravel.git}"
 GIT_BRANCH="${GIT_BRANCH:-main}"
 PHP_VERSION="${PHP_VERSION:-8.3}"
 WEB_USER="${WEB_USER:-www-data}"

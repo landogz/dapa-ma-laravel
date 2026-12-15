@@ -300,8 +300,8 @@
         </thead>
         <tbody>
           <tr><td>Host type</td><td>AlwaysData / Plesk / cPanel / shared PHP (no root)</td></tr>
-          <tr><td>App path</td><td><code>~/www/dapa-ma-laravel</code></td></tr>
-          <tr><td>Web root</td><td><code>~/www/dapa-ma-laravel/public</code> (set in host panel)</td></tr>
+          <tr><td>App path</td><td><code>~/www/dape-ma-laravel</code></td></tr>
+          <tr><td>Web root</td><td><code>~/www/dape-ma-laravel/public</code> (set in host panel)</td></tr>
           <tr><td>MySQL</td><td>Host-provided remote DB (not <code>127.0.0.1</code>)</td></tr>
           <tr><td>Admin</td><td><code>https://YOUR_DOMAIN/admin/login</code></td></tr>
           <tr><td>API</td><td><code>https://YOUR_DOMAIN/api/v1</code></td></tr>
@@ -358,23 +358,23 @@ mysql -h DB_HOST -u DB_USER -p'DB_PASS' DB_NAME -N -e \
   done
 
 # Remove previous app
-rm -rf ~/www/dapa-ma-laravel</code></pre>
+rm -rf ~/www/dape-ma-laravel</code></pre>
       <div class="warn">Irreversible. Confirm <code>DB_NAME</code> before dropping tables.</div>
     </section>
 
     <section id="step3">
       <h2>Step 3 — Clone the repo into <code>~/www</code></h2>
       <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www
-git clone --branch main --depth 1 https://github.com/landogz/dapa-ma-laravel.git dapa-ma-laravel
-cd dapa-ma-laravel</code></pre>
+git clone --branch main --depth 1 https://github.com/landogz/dape-ma-laravel.git dape-ma-laravel
+cd dape-ma-laravel</code></pre>
       <div class="note">
-        Folder name on AlwaysData is often <code>dapa-ma-laravel</code> (repo spelling). Keep it consistent with your site root setting.
+        Use folder <code>dape-ma-laravel</code> (matches the GitHub repo). Keep the AlwaysData Document root in sync.
       </div>
     </section>
 
     <section id="step4">
       <h2>Step 4 — Create <code>.env</code> with remote MySQL</h2>
-      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dape-ma-laravel
 cp .env.example .env</code></pre>
 
       <p class="lead">
@@ -420,7 +420,7 @@ DAPE_SHOW_DEMO_LOGIN=true</code></pre>
 
     <section id="step5">
       <h2>Step 5 — Composer + app key</h2>
-      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dape-ma-laravel
 composer install --no-dev --optimize-autoloader --no-interaction
 php artisan key:generate --force</code></pre>
       <p>Skip <code>npm install</code> / <code>npm run build</code> when <code>public/build/manifest.json</code> exists.</p>
@@ -428,7 +428,7 @@ php artisan key:generate --force</code></pre>
 
     <section id="step6">
       <h2>Step 6 — Migrate + production seeders</h2>
-      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dape-ma-laravel
 php artisan migrate --force
 
 php artisan db:seed --class=BlockedWordSeeder --force
@@ -463,10 +463,10 @@ php artisan view:cache</code></pre>
     <section id="step7">
       <h2>Step 7 — Point the site Document root at <code>public/</code></h2>
       <p class="lead">In the AlwaysData (or host) control panel, set the website document root to:</p>
-      <pre><button class="copy" type="button" data-copy>Copy</button><code>www/dapa-ma-laravel/public</code></pre>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>www/dape-ma-laravel/public</code></pre>
       <ul>
         <li>Not <code>www/</code> alone</li>
-        <li>Not <code>www/dapa-ma-laravel/</code> (must include <code>public</code>)</li>
+        <li>Not <code>www/dape-ma-laravel/</code> (must include <code>public</code>)</li>
       </ul>
       <div class="ok">HTTPS is usually already terminated by AlwaysData — no Certbot / Nginx edits needed.</div>
     </section>
@@ -478,7 +478,7 @@ php artisan view:cache</code></pre>
         <tbody>
           <tr><td>Admin login</td><td><code>https://YOUR_DOMAIN/admin/login</code></td></tr>
           <tr><td>API health</td><td><code>https://YOUR_DOMAIN/api/v1/health</code></td></tr>
-          <tr><td>Assets on disk</td><td><code>ls ~/www/dapa-ma-laravel/public/build/manifest.json</code></td></tr>
+          <tr><td>Assets on disk</td><td><code>ls ~/www/dape-ma-laravel/public/build/manifest.json</code></td></tr>
           <tr><td>Tables</td><td><code>mysql … -e "SHOW TABLES;"</code> (expect ~50+)</td></tr>
         </tbody>
       </table></div>
@@ -486,7 +486,7 @@ php artisan view:cache</code></pre>
 
     <section id="step9">
       <h2>Step 9 — Later code updates</h2>
-      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dapa-ma-laravel/deploy
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dape-ma-laravel/deploy
 bash update.sh</code></pre>
       <p>
         <code>update.sh</code> auto-detects <code>APP_DIR</code> from the script location, pulls <code>main</code>,
@@ -499,8 +499,8 @@ bash update.sh</code></pre>
       <pre><button class="copy" type="button" data-copy>Copy</button><code>ssh dape-ma@ssh-dape-ma.alwaysdata.net
 
 cd ~/www
-git clone --branch main --depth 1 https://github.com/landogz/dapa-ma-laravel.git dapa-ma-laravel
-cd dapa-ma-laravel
+git clone --branch main --depth 1 https://github.com/landogz/dape-ma-laravel.git dape-ma-laravel
+cd dape-ma-laravel
 cp .env.example .env
 # Edit .env:
 #   APP_URL=https://dape-ma.alwaysdata.net
@@ -521,7 +521,7 @@ php artisan db:seed --class=DefaultAccountsSeeder --force
 php artisan storage:link || true
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 
-# Panel: Document root → www/dapa-ma-laravel/public
+# Panel: Document root → www/dape-ma-laravel/public
 # Browser: https://dape-ma.alwaysdata.net/admin/login</code></pre>
     </section>
 
@@ -536,7 +536,7 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
           </tr>
           <tr>
             <td><code>bash: …/install-ubuntu.sh: No such file</code></td>
-            <td>That path is for VPS clones under <code>/tmp</code>. On PaaS, clone into <code>~/www/dapa-ma-laravel</code> instead</td>
+            <td>That path is for VPS clones under <code>/tmp</code>. On PaaS, clone into <code>~/www/dape-ma-laravel</code> instead</td>
           </tr>
           <tr>
             <td><code>Connection refused</code> to <code>127.0.0.1</code> / DB <code>laravel</code></td>
@@ -552,7 +552,7 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
           </tr>
           <tr>
             <td>Blank / wrong site after clone</td>
-            <td>Document root must be <code>www/dapa-ma-laravel/public</code></td>
+            <td>Document root must be <code>www/dape-ma-laravel/public</code></td>
           </tr>
           <tr>
             <td><code>vite: not found</code> / npm errors</td>

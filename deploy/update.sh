@@ -6,8 +6,8 @@
 #   sudo bash /var/www/dape-ma-laravel/deploy/update.sh
 #
 # Usage (shared / AlwaysData-style ~/www):
-#   cd ~/www/dapa-ma-laravel/deploy && bash update.sh
-#   # or: APP_DIR=$HOME/www/dapa-ma-laravel bash update.sh
+#   cd ~/www/dape-ma-laravel/deploy && bash update.sh
+#   # or: APP_DIR=$HOME/www/dape-ma-laravel bash update.sh
 # =============================================================================
 set -euo pipefail
 
@@ -28,7 +28,7 @@ SKIP_MIGRATE="${SKIP_MIGRATE:-0}"
 if [[ ! -d "${APP_DIR}" ]] || [[ ! -f "${APP_DIR}/artisan" ]]; then
   echo "[error] Laravel app not found at APP_DIR=${APP_DIR}" >&2
   echo "Set APP_DIR to your app root, e.g.:" >&2
-  echo "  APP_DIR=\$HOME/www/dapa-ma-laravel bash update.sh" >&2
+  echo "  APP_DIR=\$HOME/www/dape-ma-laravel bash update.sh" >&2
   exit 1
 fi
 

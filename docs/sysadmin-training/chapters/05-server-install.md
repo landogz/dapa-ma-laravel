@@ -23,7 +23,7 @@ Follow `deploy/INSTALL-FROM-SCRATCH.md`. Summary:
 1. DNS A record → server IP.
 2. SSH as a sudo user.
 3. `sudo apt update && sudo apt install -y git`
-4. Clone `https://github.com/landogz/dapa-ma-laravel.git`
+4. Clone `https://github.com/landogz/dape-ma-laravel.git`
 5. `sudo bash deploy/install-ubuntu.sh` (sets Nginx, PHP, MySQL, Composer, queue, cron).
 6. Open `/install/` in a browser: requirements → app URL → database → migrate/seed.
 7. Sign in, change the Super Admin password, set `DAPE_SHOW_DEMO_LOGIN=false`.

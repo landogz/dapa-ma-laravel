@@ -186,10 +186,10 @@ SSH = [
       "PasswordAuthentication no",
       "Password-only login fails. Key login still works. Root login remains disabled."),
     r("SYS-SSH-004", "SSH", "OPS-SSH", "Server GitHub deploy key authenticates",
-      f"Read-only deploy key added on landogz/dapa-ma-laravel; see {SSH_DOCS} §3",
+      f"Read-only deploy key added on landogz/dape-ma-laravel; see {SSH_DOCS} §3",
       "1. SSH to server\n2. ssh -T git@github.com\n3. cd " + APP_PATH + " && sudo git remote -v",
       "Deploy key title dape-ma-prod",
-      "GitHub auth greeting appears. origin uses git@github.com:landogz/dapa-ma-laravel.git (or documented HTTPS if DNS allows)."),
+      "GitHub auth greeting appears. origin uses git@github.com:landogz/dape-ma-laravel.git (or documented HTTPS if DNS allows)."),
     r("SYS-SSH-005", "SSH", "OPS-SSH", "SCP APK to server and install into /download",
       "Release APK on Mac; key SSH works",
       "1. scp dape-ma.apk dapemade@" + APP_HOST + ":/tmp/dape-ma.apk\n"
