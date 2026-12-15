@@ -453,11 +453,51 @@ sudo bash deploy/apply-nginx-ssl.sh
 | **Web installer: “Migration failed. Check DB credentials and logs.”** | See **[Migration failed recovery](#migration-failed-recovery)** below (credentials OK ≠ migrate OK) |
 | `Access denied for user` | Check `DB_USERNAME` / `DB_PASSWORD` in `.env`; quote passwords that contain `@` (`DB_PASSWORD="YourPassword@here"`); recreate MySQL user (Step 5b.6) |
 | `SQLSTATE[HY000] [2002] Connection refused` to remote IP | MySQL on the DB host is not listening / not open to the app IP. Use `DB_HOST=127.0.0.1` if MySQL runs **on the app server**, or ask DBA to open `3306` from the app private IP |
-| Artisan still uses old `DB_HOST` after editing `.env` | Cached config: `rm -f bootstrap/cache/config.php` then `php artisan optimize:clear` |
+| Artisan still uses old `DB_HOST` after editing `.env` | Cached config: `rm -f bootstrap/cache/config.php` then run **[Clear / refresh](#clear--refresh-the-system-4-clear-commands)** |
+| UI / routes still show old code after deploy or `.env` edit | Run the **four clear commands** + rebuild caches below |
 | Old script from `/tmp` | `rm -rf /tmp/dape-ma-laravel` and clone again |
 | 502 Bad Gateway | `sudo systemctl status php8.3-fpm nginx` |
 | Permission errors | `sudo chown -R www-data:www-data /var/www/dape-ma-laravel/storage /var/www/dape-ma-laravel/bootstrap/cache` |
-| Wrong APP_URL | Edit `.env`, then `php artisan config:cache` |
+| Wrong APP_URL | Edit `.env`, then run clear + `config:cache` (see below) |
+
+### Clear / refresh the system (4 clear commands)
+
+Use after a code pull, `.env` change, or when the site still shows old config / pages. On the **app server**:
+
+```bash
+cd /var/www/dape-ma-laravel
+
+# 1–4) Clear caches
+sudo -u www-data php artisan cache:clear
+sudo -u www-data php artisan config:clear
+sudo -u www-data php artisan route:clear
+sudo -u www-data php artisan view:clear
+
+# Rebuild production caches
+sudo -u www-data php artisan config:cache
+sudo -u www-data php artisan route:cache
+sudo -u www-data php artisan view:cache
+
+# Optional: reload PHP so workers pick up changes
+sudo systemctl reload php8.3-fpm || sudo systemctl reload php8.2-fpm
+```
+
+Shortcut instead of the four clears: `sudo -u www-data php artisan optimize:clear` — then still run the three `*:cache` commands. Same pattern as `deploy/update.sh`.
+
+On AlwaysData / PaaS (no `sudo` / no `www-data`):
+
+```bash
+cd ~/www/dape-ma-laravel   # or ~/www/dapa-ma-laravel on older installs
+
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
 
 ### Migration failed recovery
 

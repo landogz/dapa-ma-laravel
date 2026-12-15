@@ -562,8 +562,30 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
             <td>Git pull too large / disk quota</td>
             <td>Use <code>--depth 1</code> clones; avoid storing huge APK history on the host</td>
           </tr>
+          <tr>
+            <td>UI / config still stale after <code>.env</code> or pull</td>
+            <td>Run the four clear commands below, then rebuild caches</td>
+          </tr>
         </tbody>
       </table></div>
+
+      <h3 id="refresh-clear">Clear / refresh (4 clear commands)</h3>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dape-ma-laravel   # or ~/www/dapa-ma-laravel on older installs
+
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache</code></pre>
+      <div class="note">
+        Shortcut: <code>php artisan optimize:clear</code> then the three <code>*:cache</code> lines.
+        On Ubuntu / DDB with <code>/var/www</code>, see
+        <a href="/install-guide.html#refresh-clear">/install-guide.html § Clear / refresh</a>
+        (uses <code>sudo -u www-data</code>).
+      </div>
     </section>
   </main>
 

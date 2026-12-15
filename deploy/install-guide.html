@@ -291,6 +291,7 @@
       <a href="#step10">10. Updates</a>
       <a href="#example">Example (DDB)</a>
       <a href="#troubleshoot">Troubleshooting</a>
+      <a href="#refresh-clear">Clear / refresh</a>
     </div>
   </nav>
 
@@ -637,7 +638,11 @@ sudo bash deploy/apply-nginx-ssl.sh
           </tr>
           <tr>
             <td>Artisan ignores new <code>DB_HOST</code></td>
-            <td><code>rm -f bootstrap/cache/config.php</code> then <code>php artisan optimize:clear</code></td>
+            <td><code>rm -f bootstrap/cache/config.php</code> then run the <a href="#refresh-clear">four clear commands</a></td>
+          </tr>
+          <tr>
+            <td>UI / routes still show old code after deploy or <code>.env</code> edit</td>
+            <td>Run the <a href="#refresh-clear">clear + cache refresh</a> below, then reload PHP-FPM if needed</td>
           </tr>
           <tr>
             <td>Old script in <code>/tmp</code></td>
@@ -657,6 +662,44 @@ sudo bash deploy/apply-nginx-ssl.sh
           </tr>
         </tbody>
       </table></div>
+
+      <h3 id="refresh-clear">Clear / refresh the system (4 clear commands)</h3>
+      <p class="lead">
+        Use this after a code pull, <code>.env</code> change, or when the site still shows old config / pages.
+        Run on the <strong>app server</strong> as root (or with <code>sudo</code>).
+      </p>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd /var/www/dape-ma-laravel
+
+# 1–4) Clear caches
+sudo -u www-data php artisan cache:clear
+sudo -u www-data php artisan config:clear
+sudo -u www-data php artisan route:clear
+sudo -u www-data php artisan view:clear
+
+# Rebuild production caches
+sudo -u www-data php artisan config:cache
+sudo -u www-data php artisan route:cache
+sudo -u www-data php artisan view:cache
+
+# Optional: reload PHP so workers pick up changes
+sudo systemctl reload php8.3-fpm || sudo systemctl reload php8.2-fpm</code></pre>
+      <div class="note">
+        Shortcut instead of the four clears:
+        <code>sudo -u www-data php artisan optimize:clear</code>
+        — then still run the three <code>*:cache</code> commands above.
+        Same sequence is what <code>deploy/update.sh</code> uses after pull.
+      </div>
+      <p>On AlwaysData / PaaS (no sudo / no www-data), from the app folder:</p>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd ~/www/dape-ma-laravel   # or ~/www/dapa-ma-laravel on older installs
+
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache</code></pre>
 
       <h3 id="migrate-recovery">Migration failed recovery</h3>
       <p>On DAPEMA DEV, <code>/install/</code> showed <em>Migration failed</em> even with correct UI credentials. Two fixes were required:</p>
