@@ -2,7 +2,8 @@
 
 Use this when the VPS has **nothing installed** yet (fresh Ubuntu **24.04**).
 
-**HTML version (open in a browser):** [install-guide.html](install-guide.html)
+**HTML version (open in a browser):** [install-guide.html](install-guide.html)  
+**PDF:** [install-guide.pdf](install-guide.pdf) (also at `/install-guide.pdf` on the live site)
 
 **What you get**
 
