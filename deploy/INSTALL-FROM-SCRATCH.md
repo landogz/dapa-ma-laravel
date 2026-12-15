@@ -3,7 +3,7 @@
 Use this when the VPS has **nothing installed** yet (fresh Ubuntu **24.04**).
 
 **HTML version (open in a browser):** [install-guide.html](install-guide.html)  
-**PDF:** [install-guide.pdf](install-guide.pdf) (also at `/install-guide.pdf` on the live site)
+**PDF:** [DAPE-MA-Install-Guide.pdf](DAPE-MA-Install-Guide.pdf) (also at `/DAPE-MA-Install-Guide.pdf` on the live site)
 
 **What you get**
 

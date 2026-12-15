@@ -6,7 +6,7 @@ Scripts + browser installer for a **fresh Ubuntu 24.04** VPS (Nginx, PHP 8.3, My
 
 - Markdown: [INSTALL-FROM-SCRATCH.md](INSTALL-FROM-SCRATCH.md)
 - HTML (open in browser): [install-guide.html](install-guide.html) → also served at `/install-guide.html`
-- PDF: [install-guide.pdf](install-guide.pdf) → also served at `/install-guide.pdf`
+- PDF: [DAPE-MA-Install-Guide.pdf](DAPE-MA-Install-Guide.pdf) → also served at `/DAPE-MA-Install-Guide.pdf`
 - **App path:** `/var/www/dape-ma-laravel` (Apache or Nginx DocumentRoot → `…/public`)
 - **DB server mount:** `/var/lib/mysql` on the DB host — set `DB_HOST` to the DB private IP when split
 - Do **not** use `~/www` on Ubuntu / DDB mounts
