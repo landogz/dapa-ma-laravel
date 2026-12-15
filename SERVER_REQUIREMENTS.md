@@ -474,6 +474,15 @@ Typical setup: **one VPS or dedicated host** running the web stack (Apache or Ng
 | App server (Nginx/Apache + PHP-FPM) | 4 vCPU, 8 GB RAM, 40 GB SSD |
 | Managed MySQL / DB server | 2 vCPU, 4–8 GB RAM, 40–80 GB SSD, automated backups |
 
+**Mount layout (DDB / Ubuntu with managed storage):**
+
+| Role | Mount | Content |
+|------|--------|---------|
+| App server | `/var/www` | Laravel at `/var/www/dape-ma-laravel` (Apache **and** Nginx DocumentRoot → `…/public`) |
+| DB server | `/var/lib/mysql` | MySQL data only |
+
+Do **not** install the Ubuntu app under `~/www` — that path is AlwaysData / PaaS only. Set `DB_HOST` to the DB private IP when app and DB are separate hosts.
+
 ---
 
 ## 12. Security checklist (production)
