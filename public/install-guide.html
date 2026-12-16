@@ -63,35 +63,6 @@
       max-width: 62ch;
       font-size: .98rem;
     }
-    .toc {
-      display: grid;
-      gap: 8px;
-      margin: -28px auto 28px;
-      max-width: 880px;
-      width: 100%;
-      padding: 0 20px;
-      position: relative;
-    }
-    .toc-card {
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 12px 36px rgba(18, 58, 96, .12);
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 8px 16px;
-    }
-    .toc a {
-      color: var(--blue);
-      text-decoration: none;
-      font-size: .86rem;
-      font-weight: 600;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      padding: 4px 0;
-    }
-    .toc a:hover { text-decoration: underline; }
     .wrap { padding: 8px 20px 56px; overflow-x: clip; }
     section {
       background: var(--card);
@@ -227,30 +198,113 @@
     }
     @media (max-width: 767px) {
       .hero { padding: 28px 16px 40px; }
-      .toc { padding: 0 16px; }
       .wrap { padding: 8px 16px 48px; }
-      .toc-card {
-        grid-template-columns: 1fr;
-        padding: 14px 16px;
-        gap: 2px;
-      }
       section { padding: 16px; }
       th, td { padding: 8px 10px; font-size: .84rem; }
       pre { font-size: .78rem; padding: 12px 14px; padding-right: 68px; }
       .copy { top: 6px; right: 6px; }
     }
     @media (min-width: 768px) and (max-width: 1023px) {
-      .toc-card {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
       section { padding: 20px; }
     }
+
+    /* ---- Sidebar layout ---- */
+    .skip-link {
+      position: absolute; left: 8px; top: -60px; z-index: 100;
+      background: var(--gold); color: var(--nile); font-weight: 700;
+      padding: 10px 14px; border-radius: 8px; text-decoration: none;
+    }
+    .skip-link:focus { top: 8px; }
+    .shell { display: block; }
+    .content { min-width: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, #055498 0%, #123a60 100%);
+      color: #fff;
+      padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top));
+      box-shadow: 0 2px 12px rgba(18, 58, 96, .25);
+    }
+    .topbar-title { font-size: .9rem; font-weight: 700; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .menu-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; min-width: 44px; padding: 0 12px;
+      border: 1px solid rgba(255,255,255,.35); border-radius: 10px;
+      background: rgba(255,255,255,.1); color: #fff;
+      font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+    }
+    .menu-btn:focus-visible, .sidebar a:focus-visible, .sidebar-close:focus-visible, .copy:focus-visible {
+      outline: 3px solid var(--gold); outline-offset: 2px;
+    }
+    .menu-icon, .menu-icon::before, .menu-icon::after {
+      display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; content: "";
+    }
+    .menu-icon { position: relative; }
+    .menu-icon::before { position: absolute; top: -6px; }
+    .menu-icon::after { position: absolute; top: 6px; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 60;
+      width: min(86vw, 320px);
+      background: linear-gradient(180deg, #123a60 0%, #0b2540 100%);
+      color: #fff;
+      overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      padding: 18px 14px 28px; padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+      transform: translateX(-102%);
+      transition: transform .22s ease;
+      visibility: hidden;
+    }
+    .sidebar.is-open { transform: none; visibility: visible; }
+    .scrim {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(11, 23, 38, .6);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .scrim.is-open { opacity: 1; pointer-events: auto; }
+    .sidebar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .sidebar-brand { font-weight: 700; font-size: 1rem; line-height: 1.25; }
+    .sidebar-brand small { display: block; margin-top: 2px; font-size: .72rem; font-weight: 500; opacity: .75; }
+    .sidebar-close {
+      min-height: 44px; min-width: 44px; border: 0; border-radius: 10px;
+      background: rgba(255,255,255,.1); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer;
+    }
+    .sidebar-group {
+      margin: 16px 8px 6px; font-size: .68rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
+    }
+    .sidebar a {
+      display: flex; align-items: center; min-height: 44px;
+      padding: 6px 12px; margin: 1px 0;
+      border-left: 3px solid transparent; border-radius: 0 10px 10px 0;
+      color: rgba(255,255,255,.88); text-decoration: none;
+      font-size: .86rem; font-weight: 500; overflow-wrap: anywhere;
+    }
+    .sidebar a.sub { padding-left: 26px; font-size: .8rem; min-height: 40px; color: rgba(255,255,255,.72); }
+    .sidebar a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .sidebar a[aria-current="true"] {
+      background: rgba(251, 209, 22, .14); border-left-color: var(--gold);
+      color: #fff; font-weight: 700;
+    }
+    .sidebar-links { margin: 14px 4px 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
+    section, h3[id] { scroll-margin-top: 72px; }
+    h4 { margin: 14px 0 6px; font-size: .9rem; color: var(--nile); }
     @media (min-width: 1024px) {
-      .toc-card {
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      .shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+      .topbar, .scrim, .sidebar-close { display: none; }
+      .sidebar {
+        position: sticky; top: 0; height: 100vh; height: 100dvh;
+        width: auto; transform: none; visibility: visible; z-index: 1;
+        border-right: 1px solid rgba(255,255,255,.08);
       }
+      section, h3[id] { scroll-margin-top: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sidebar, .scrim { transition: none; }
     }
     @media print {
+      .topbar, .sidebar, .scrim, .skip-link { display: none !important; }
+      .shell { display: block; }
       .hero { background: #123a60 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .copy { display: none; }
       section { break-inside: avoid; }
@@ -258,6 +312,50 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="shell">
+    <div class="topbar">
+      <button class="menu-btn" type="button" id="menu-open" aria-controls="sidebar" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"></span> Menu
+      </button>
+      <span class="topbar-title">DAPE-MA Install Guide</span>
+    </div>
+    <div class="scrim" id="scrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Guide menu">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">DAPE-MA<small>Install from scratch · Ubuntu</small></div>
+        <button class="sidebar-close" type="button" id="menu-close" aria-label="Close menu">&times;</button>
+      </div>
+      <nav aria-label="Guide contents">
+      <p class="sidebar-group">Start here</p>
+      <a href="#overview">Overview</a>
+      <a href="#paths">App vs DB paths</a>
+      <p class="sidebar-group">Install steps</p>
+      <a href="#step1">1. Prepare DNS</a>
+      <a href="#step2">2. SSH</a>
+      <a href="#step3">3. Update + Git</a>
+      <a href="#step4">4. Download installer</a>
+      <a href="#step5">5. Stack installer</a>
+      <a href="#step5b">5b. MySQL → .env</a>
+      <a href="#step6">6. Web installer</a>
+      <a href="#step7">7. HTTPS</a>
+      <a href="#step8">8. Verify</a>
+      <a href="#step9">9. Mobile app</a>
+      <a href="#step10">10. Later updates</a>
+      <p class="sidebar-group">Reference</p>
+      <a href="#example">Example (DDB)</a>
+      <a href="#troubleshoot">Troubleshooting</a>
+      <a href="#refresh-clear" class="sub">Clear / refresh caches</a>
+      <a href="#http-otp" class="sub">http / OTP loop</a>
+      <a href="#migrate-recovery" class="sub">Migration recovery</a>
+    </nav>
+      <div class="sidebar-links">
+        <a href="/install-paas-guide.html">AlwaysData / PaaS guide</a>
+        <a href="/DAPE-MA-Install-Guide.pdf">Download PDF</a>
+      </div>
+    </aside>
+
+    <div class="content">
   <header class="hero">
     <div class="hero-inner">
       <div class="badge">Deploy guide</div>
@@ -274,29 +372,7 @@
     </div>
   </header>
 
-  <nav class="toc" aria-label="Contents">
-    <div class="toc-card">
-      <a href="#overview">Overview</a>
-      <a href="#paths">App vs DB paths</a>
-      <a href="#step1">1. DNS</a>
-      <a href="#step2">2. SSH</a>
-      <a href="#step3">3. Update + Git</a>
-      <a href="#step4">4. Clone</a>
-      <a href="#step5">5. Stack installer</a>
-      <a href="#step5b">5b. MySQL → .env</a>
-      <a href="#step6">6. Web installer</a>
-      <a href="#step7">7. HTTPS</a>
-      <a href="#step8">8. Verify</a>
-      <a href="#step9">9. Mobile</a>
-      <a href="#step10">10. Updates</a>
-      <a href="#example">Example (DDB)</a>
-      <a href="#troubleshoot">Troubleshooting</a>
-      <a href="#refresh-clear">Clear / refresh</a>
-      <a href="#http-otp">http / OTP loop</a>
-    </div>
-  </nav>
-
-  <main class="wrap">
+  <main class="wrap" id="content">
     <section id="overview">
       <h2>Overview — what you get</h2>
       <div class="table-wrap"><table>
@@ -799,6 +875,8 @@ sudo chown -R www-data:www-data storage bootstrap/cache</code></pre>
   </main>
 
   <p class="footer">DAPE-MA deploy guide · <a href="/install-guide.html">/install-guide.html</a> · <a href="/DAPE-MA-Install-Guide.pdf">PDF</a> · PaaS / AlwaysData: <a href="/install-paas-guide.html">/install-paas-guide.html</a></p>
+    </div>
+  </div>
 
   <script>
     document.querySelectorAll('[data-copy]').forEach((btn) => {
@@ -814,6 +892,43 @@ sudo chown -R www-data:www-data storage bootstrap/cache</code></pre>
         }
       });
     });
+
+    (() => {
+      const sidebar = document.getElementById('sidebar');
+      const scrim = document.getElementById('scrim');
+      const openBtn = document.getElementById('menu-open');
+      const closeBtn = document.getElementById('menu-close');
+      const desktop = window.matchMedia('(min-width: 1024px)');
+      const setOpen = (open) => {
+        sidebar.classList.toggle('is-open', open);
+        scrim.classList.toggle('is-open', open);
+        openBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open && !desktop.matches ? 'hidden' : '';
+        if (open) closeBtn.focus(); else if (!desktop.matches) openBtn.focus({ preventScroll: true });
+      };
+      openBtn.addEventListener('click', () => setOpen(true));
+      closeBtn.addEventListener('click', () => setOpen(false));
+      scrim.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sidebar.classList.contains('is-open')) setOpen(false); });
+      desktop.addEventListener('change', () => { sidebar.classList.remove('is-open'); scrim.classList.remove('is-open'); document.body.style.overflow = ''; });
+
+      const links = [...sidebar.querySelectorAll('nav a[href^="#"]')];
+      links.forEach((l) => l.addEventListener('click', () => { if (!desktop.matches) { sidebar.classList.remove('is-open'); scrim.classList.remove('is-open'); openBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } }));
+
+      // Scroll-spy: highlight the last heading that has passed the top of the viewport.
+      const targets = links.map((l) => document.getElementById(l.hash.slice(1))).filter(Boolean);
+      const spy = () => {
+        let current = targets[0];
+        for (const t of targets) { if (t.getBoundingClientRect().top <= 120) current = t; }
+        links.forEach((l) => {
+          const on = current && l.hash === '#' + current.id;
+          if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+        });
+      };
+      let ticking = false;
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { spy(); ticking = false; }); } }, { passive: true });
+      spy();
+    })();
   </script>
 </body>
 </html>
