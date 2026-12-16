@@ -292,6 +292,7 @@
       <a href="#example">Example (DDB)</a>
       <a href="#troubleshoot">Troubleshooting</a>
       <a href="#refresh-clear">Clear / refresh</a>
+      <a href="#http-otp">http / OTP loop</a>
     </div>
   </nav>
 
@@ -641,6 +642,10 @@ sudo bash deploy/apply-nginx-ssl.sh
             <td><code>rm -f bootstrap/cache/config.php</code> then run the <a href="#refresh-clear">four clear commands</a></td>
           </tr>
           <tr>
+            <td>Login and OTP load, but after the code you land on login again</td>
+            <td>Usually Secure cookies on plain <code>http</code>. See <a href="#http-otp">http / OTP loops back to login</a> (<code>SESSION_SECURE_COOKIE=false</code> or <code>LOGIN_OTP_ENABLED=false</code>)</td>
+          </tr>
+          <tr>
             <td>UI / routes still show old code after deploy or <code>.env</code> edit</td>
             <td>Run the <a href="#refresh-clear">clear + cache refresh</a> below, then reload PHP-FPM if needed</td>
           </tr>
@@ -700,6 +705,49 @@ php artisan view:clear
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache</code></pre>
+
+      <h3 id="http-otp">http / OTP loops back to login</h3>
+      <p class="lead">
+        Symptom: login and OTP screens load, you enter the code, then you are back at the login screen.
+        Laravel logs may only show unrelated DB noise — check the browser first.
+      </p>
+      <div class="warn">
+        <strong>Cause:</strong> with <code>APP_ENV=production</code> the admin gate/role cookies are sent with the
+        <code>Secure</code> flag. Browsers do not keep or send Secure cookies on plain <code>http://</code>, so
+        <code>/admin</code> sees no gate cookie and redirects to login. <strong>http does work</strong> once cookies are not Secure.
+      </div>
+
+      <h4>Fix A — keep OTP, allow http cookies</h4>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code>cd /var/www/dape-ma-laravel
+# in .env
+SESSION_DRIVER=database
+SESSION_SECURE_COOKIE=false
+SESSION_SAME_SITE=lax
+APP_URL=http://YOUR_HOST_OR_IP
+
+sudo -u www-data php artisan optimize:clear
+sudo -u www-data php artisan config:cache</code></pre>
+      <p>Open the site with the <strong>same</strong> URL as <code>APP_URL</code> (do not mix <code>http</code> / <code>https</code> or IP / hostname). Clear browser cookies for the site once.</p>
+
+      <h4>Fix B — turn OTP off (internal / test servers only)</h4>
+      <pre><button class="copy" type="button" data-copy>Copy</button><code># in .env
+LOGIN_OTP_ENABLED=false
+
+sudo -u www-data php artisan optimize:clear
+sudo -u www-data php artisan config:cache</code></pre>
+      <ul>
+        <li>Email + password signs in directly; no emailed 6-digit code, and SMTP is not needed for login.</li>
+        <li>Combine with Fix A if the site is still on <code>http</code>.</li>
+        <li><strong>Turn OTP back on</strong> (<code>LOGIN_OTP_ENABLED=true</code> or remove the line) before go-live with real accounts.</li>
+        <li>Applies to admin and the mobile app login (same API).</li>
+      </ul>
+
+      <h4>Still looping?</h4>
+      <ul>
+        <li>App server must reach MySQL for sessions: <code>nc -zv DB_PRIVATE_IP 3306</code> and <code>php artisan db:show</code>. A DB outage drops the session just like a bad cookie.</li>
+        <li>Check <code>sessions</code> table exists (<code>php artisan migrate --force</code>) and <code>storage/logs/laravel.log</code>.</li>
+        <li>Behind a load balancer doing HTTPS → app on http: keep Secure cookies <em>on</em> and trust the proxy instead of disabling them.</li>
+      </ul>
 
       <h3 id="migrate-recovery">Migration failed recovery</h3>
       <p>On DAPEMA DEV, <code>/install/</code> showed <em>Migration failed</em> even with correct UI credentials. Two fixes were required:</p>

@@ -454,6 +454,7 @@ sudo bash deploy/apply-nginx-ssl.sh
 | `Access denied for user` | Check `DB_USERNAME` / `DB_PASSWORD` in `.env`; quote passwords that contain `@` (`DB_PASSWORD="YourPassword@here"`); recreate MySQL user (Step 5b.6) |
 | `SQLSTATE[HY000] [2002] Connection refused` to remote IP | MySQL on the DB host is not listening / not open to the app IP. Use `DB_HOST=127.0.0.1` if MySQL runs **on the app server**, or ask DBA to open `3306` from the app private IP |
 | Artisan still uses old `DB_HOST` after editing `.env` | Cached config: `rm -f bootstrap/cache/config.php` then run **[Clear / refresh](#clear--refresh-the-system-4-clear-commands)** |
+| Login + OTP load, but after the code you land on login again | Secure cookies on plain `http` — see **http / OTP loops back to login** below (`SESSION_SECURE_COOKIE=false` or `LOGIN_OTP_ENABLED=false`) |
 | UI / routes still show old code after deploy or `.env` edit | Run the **four clear commands** + rebuild caches below |
 | Old script from `/tmp` | `rm -rf /tmp/dape-ma-laravel` and clone again |
 | 502 Bad Gateway | `sudo systemctl status php8.3-fpm nginx` |
@@ -498,6 +499,44 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 ```
+
+### http / OTP loops back to login
+
+**Symptom:** login and OTP screens load, you enter the code, then you are back at login. Laravel logs may only show unrelated DB noise.
+
+**Cause:** with `APP_ENV=production` the admin gate/role cookies are sent as `Secure`. Browsers do not keep or send Secure cookies on plain `http://`, so `/admin` redirects to login. **http works** once cookies are not Secure.
+
+**Fix A — keep OTP, allow http cookies** (`.env`):
+
+```env
+SESSION_DRIVER=database
+SESSION_SECURE_COOKIE=false
+SESSION_SAME_SITE=lax
+APP_URL=http://YOUR_HOST_OR_IP
+```
+
+```bash
+cd /var/www/dape-ma-laravel
+sudo -u www-data php artisan optimize:clear
+sudo -u www-data php artisan config:cache
+```
+
+Use the **same** URL as `APP_URL` in the browser (no http/https or IP/hostname mixing) and clear site cookies once.
+
+**Fix B — disable OTP** (internal / test servers only):
+
+```env
+LOGIN_OTP_ENABLED=false
+```
+
+```bash
+sudo -u www-data php artisan optimize:clear
+sudo -u www-data php artisan config:cache
+```
+
+Email + password signs in directly (no SMTP needed for login). Applies to admin and mobile login. Set back to `true` (or remove) before go-live. Combine with Fix A if still on http.
+
+**Still looping?** Confirm the app reaches MySQL (`nc -zv DB_PRIVATE_IP 3306`, `php artisan db:show`), the `sessions` table exists, and check `storage/logs/laravel.log`. Behind an HTTPS load balancer, keep Secure cookies on and trust the proxy instead.
 
 ### Migration failed recovery
 

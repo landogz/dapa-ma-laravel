@@ -20,7 +20,7 @@ final class AdminRoleCookie
             60 * 24 * 30,
             '/',
             null,
-            app()->environment('production'),
+            AdminGateCookie::secure(),
             true,
             false,
             'lax',

@@ -563,6 +563,10 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
             <td>Use <code>--depth 1</code> clones; avoid storing huge APK history on the host</td>
           </tr>
           <tr>
+            <td>OTP screen then back to login (http)</td>
+            <td>Set <code>SESSION_SECURE_COOKIE=false</code> (or <code>LOGIN_OTP_ENABLED=false</code>) — see <a href="/install-guide.html#http-otp">/install-guide.html § http / OTP loop</a>. AlwaysData is https, so this is rare there</td>
+          </tr>
+          <tr>
             <td>UI / config still stale after <code>.env</code> or pull</td>
             <td>Run the four clear commands below, then rebuild caches</td>
           </tr>

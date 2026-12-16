@@ -8,6 +8,17 @@ final class AdminGateCookie
 {
     public const NAME = 'dape_admin_gate';
 
+    /**
+     * Secure flag for admin helper cookies. Follows SESSION_SECURE_COOKIE when set,
+     * so plain-http test servers can sign in; defaults to secure in production.
+     */
+    public static function secure(): bool
+    {
+        $configured = config('session.secure');
+
+        return $configured === null ? app()->environment('production') : (bool) $configured;
+    }
+
     public static function make(): Cookie
     {
         return cookie(
@@ -16,7 +27,7 @@ final class AdminGateCookie
             60 * 24 * 30,
             '/',
             null,
-            app()->environment('production'),
+            self::secure(),
             true,
             true,
             'lax',

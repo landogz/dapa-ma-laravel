@@ -4,6 +4,9 @@ return [
 
     'show_demo_login' => env('DAPE_SHOW_DEMO_LOGIN', false),
 
+    // false = skip the emailed 6-digit sign-in code (internal / http test servers only).
+    'login_otp_enabled' => env('LOGIN_OTP_ENABLED', true),
+
     'mobile' => [
         'version' => env('MOBILE_APP_VERSION', '1.0.2'),
         'build' => (int) env('MOBILE_APP_BUILD', 4),
